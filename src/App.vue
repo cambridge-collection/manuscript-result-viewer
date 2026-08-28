@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useRoute, RouterView, stringifyQuery } from 'vue-router'
+import { useRoute, RouterView } from 'vue-router'
 import DefaultLayout from './layout/defaultLayout.vue'
 
 const route = useRoute()
@@ -12,6 +12,6 @@ const layout = computed(() => {
 
 <template>
   <component :is="layout">
-    <RouterView :key="stringifyQuery($route.query)"/>
+    <RouterView />
   </component>
 </template>

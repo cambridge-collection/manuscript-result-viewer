@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { ref, computed, onMounted } from 'vue';
+import { ref, computed, onMounted, watch } from 'vue';
 import { useRouter, useRoute, stringifyQuery } from 'vue-router';
 import ResultItem from '@/components/ResultItem.vue';
 import FacetBlock from '@/components/FacetBlock.vue';
@@ -102,7 +102,14 @@ function get_facet_header(str: string) {
   return (str in implementation.param_labels) ? implementation.param_labels[str] : str
 }
 
-function throw_error(error: string) {
+// Without a remount per navigation, a slow response can outlive its query.
+let request_id = 0
+
+function throw_error(error: string, request: number) {
+  if (request !== request_id) return
+  // Not cleared before the fetch: that blinks the sidebar out mid-load.
+  total.value = 0
+  facets.value = {}
   is_error.value['bool'] = true
   is_error.value['message'] = error
   is_loading.value = false
@@ -119,6 +126,8 @@ const updateURL = async (page: number): Promise<void> => {
 }
 
 async function fetchData(start: number) {
+  const request = ++request_id
+  is_loading.value = true
   commits.value = []
   is_error.value = { bool: false, message: '' }
   const control_params = []
@@ -142,6 +151,7 @@ async function fetchData(start: number) {
     }
 
     const data = await response.json();
+    if (request !== request_id) return
     _tracer_bullet(data);
 
      if (data?.highlighting) {
@@ -169,16 +179,24 @@ async function fetchData(start: number) {
     );
 
     facets.value = facetsCleaned;
+    is_loading.value = false
   } catch (error) {
-    throw_error(error instanceof Error ? error.message : String(error));
+    throw_error(error instanceof Error ? error.message : String(error), request);
   }
 }
 
-onMounted(async () => {
+function load(): void {
+  currentPage.value = get_current_page()
   window.scrollTo(0, 0)
-  await fetchData(currentPage.value).then(() => {
-    is_loading.value = false
-  })
+  fetchData(currentPage.value)
+}
+
+// onMounted rather than an immediate watch: the SSG pass has no `window`.
+onMounted(load)
+
+// The route updates before this unmounts, so leaving /search would refetch.
+watch(() => route.fullPath, () => {
+  if (route.name === 'search') load()
 })
 </script>
 
@@ -226,7 +244,7 @@ onMounted(async () => {
               <p>Please try again in a few minutes</p>
             </div>
             <div v-show="!is_loading && !is_error['bool']">
-              <div class="campl-content-container" :key="route.fullPath">
+              <div class="campl-content-container">
                 <div class="darwin-search-results-container">
                   <div class="search-results-page">
                     <div class="darwin-search-results">
