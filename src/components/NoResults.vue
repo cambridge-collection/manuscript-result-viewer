@@ -1,11 +1,20 @@
 <script setup lang="ts">
-import { useRouter } from 'vue-router'
+import { ref } from 'vue'
+import { useRouter, type LocationQueryRaw } from 'vue-router'
 
 const props = defineProps({
   keyword: { type: String, required: true },
 })
 
 const router = useRouter()
+const term = ref<string>(props.keyword)
+
+function onSubmit(): void {
+  const query: LocationQueryRaw = { page: 1 }
+  const text = term.value.trim()
+  if (text) query.keyword = text
+  router.push({ name: 'search', query })
+}
 </script>
 
 <template>
@@ -16,7 +25,7 @@ const router = useRouter()
     <p>Sorry, no results...</p>
     <p>Try modifying your search:</p>
     <div class="forms">
-      <form method="get" action="/search">
+      <form @submit.prevent="onSubmit">
         <table>
           <tbody>
           <tr>
@@ -25,12 +34,7 @@ const router = useRouter()
                 type="text"
                 name="keyword"
                 size="40"
-                :value="props.keyword"
-              />
-              <input
-                type="hidden"
-                name="page"
-                value="1"
+                v-model="term"
               />
               &nbsp;<input
               type="submit"
