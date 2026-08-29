@@ -1770,6 +1770,7 @@ var VKI_attach, VKI_close;
             span.title = this.VKI_i18n['08'];
             span.addEventListener('click', function() {
               self.VKI_target.value = '';
+              self.VKI_target.dispatchEvent(new Event('input'));
               self.VKI_target.focus();
               self.VKI_KO_clearCurrent?.();
               return false;
@@ -2083,6 +2084,7 @@ var VKI_attach, VKI_close;
     } // Readonly
     if (this.VKI_shift) this.VKI_modify('Shift');
     if (this.VKI_altgr) this.VKI_modify('AltGr');
+    this.VKI_target.dispatchEvent(new Event('input'));
     this.VKI_target.focus();
     return true;
   };
