@@ -52,7 +52,7 @@ function nav_class(type: string | null): string {
       </div>
     </div>
   </div>
-  <search-bar :keyword="''" />
+  <search-bar />
   <slot/>
   <div class="campl-row campl-local-footer">
     <div class="campl-wrap clearfix">

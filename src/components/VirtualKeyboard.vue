@@ -3,16 +3,14 @@ import { computed, onMounted, ref } from 'vue'
 
 const props = defineProps({
   placeholder: {type: String, required: false},
-  keyword: { type: String, required: false },
   name: {type: String, required: true}
 })
 
+// The VKI script writes straight into the input, so it must emit `input` for this to track.
+const keyword = defineModel<string>('keyword', { default: '' })
+
 const placeholder_txt = computed(() =>{
   return props.placeholder ? props.placeholder : ''
-})
-
-const keyword_txt = computed(() =>{
-  return props.keyword ? props.keyword : ''
 })
 
 const keyboardInput = ref<HTMLInputElement | null>(null);
@@ -37,7 +35,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="search_container"><input ref="keyboardInput" type="text" :placeholder="placeholder_txt" :name="props.name" :value="keyword_txt" class="keyboardInput" /></div>
+  <div class="search_container"><input ref="keyboardInput" type="text" :placeholder="placeholder_txt" :name="props.name" v-model="keyword" class="keyboardInput" /></div>
 </template>
 
 <style>

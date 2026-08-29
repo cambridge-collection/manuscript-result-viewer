@@ -1,17 +1,14 @@
 <script lang="ts" setup>
-import { computed, defineAsyncComponent } from 'vue';
-import { useRoute } from 'vue-router';
+import { computed, defineAsyncComponent, ref, watch } from 'vue';
+import { useRoute, useRouter, type LocationQueryRaw } from 'vue-router';
 import { _get_first_value } from '@/lib/utils';
 
 const VirtualKeyboard = defineAsyncComponent(() =>
   import('./VirtualKeyboard.vue')
 );
 
-const props = defineProps({
-  keyword: { type: String, required: true },
-})
-
 const route = useRoute()
+const router = useRouter()
 
 const current_type = computed<string | null>(() => _get_first_value(route.query.type ?? null))
 
@@ -29,17 +26,33 @@ const placeholder = computed<string>(() =>
     ? 'Search...'
     : (current_type.value && type_placeholders[current_type.value]) || 'Search manuscripts...'
 )
+
+function current_keyword(): string {
+  const value = route.query.keyword
+  return Array.isArray(value) ? value.filter(Boolean).join(' ') : (value ?? '')
+}
+
+const term = ref<string>(current_keyword())
+
+watch(() => route.query.keyword, () => { term.value = current_keyword() })
+
+function onSubmit(): void {
+  const query: LocationQueryRaw = { page: 1 }
+  if (current_type.value) query.type = current_type.value
+  const text = term.value.trim()
+  if (text) query.keyword = text
+  router.push({ name: 'search', query })
+}
 </script>
 
 <template>
   <div class="campl-row campl-page-header">
     <div class="campl-wrap clearfix campl-page-sub-title campl-recessed-sub-title">
       <div class="campl-content-container">
-        <form action="/search" method="get" accept-charset="UTF-8" class="global_search">
+        <form @submit.prevent="onSubmit" accept-charset="UTF-8" class="global_search">
           <div class="form-text">
-            <virtual-keyboard :placeholder="placeholder" :keyword="props.keyword" :name="'keyword'"/>
+            <virtual-keyboard :placeholder="placeholder" v-model:keyword="term" :name="'keyword'"/>
           </div>
-          <input v-if="current_type" type="hidden" name="type" :value="current_type"/>
           <input type="submit" value="Search" class="form-submit campl-btn campl-primary-cta"/>
           <div class="advanced-search">
             <div><router-link :to="{ name: 'advanced-search'}" class="campl-secondary-cta">advanced search ›</router-link></div>
