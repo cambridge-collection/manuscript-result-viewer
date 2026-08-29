@@ -116,6 +116,13 @@ function throw_error(error: string, request: number) {
   console.log(error)
 }
 
+function onSort(e: Event): void {
+  router.push({
+    name: 'search',
+    query: { ...route.query, sort: (e.target as HTMLSelectElement).value, page: 1 },
+  })
+}
+
 const updateURL = async (page: number): Promise<void> => {
   _tracer_bullet('Moving to page ' + page)
 
@@ -289,11 +296,11 @@ watch(() => route.fullPath, () => {
                               <b>{{ total }}</b> item{{ total != 1 ? 's' : '' }}
                               <span>found</span>
                             </span>
-                            <form method="get" action="/search">
+                            <div>
                               <b>Sorted by:&nbsp;</b>
                               <span class="campl-controls"
                                 >
-                                <select size="1" name="sort">
+                                <select size="1" name="sort" @change="onSort">
                                   <option
                                     value="score"
                                     :selected="sort == 'score'"
@@ -308,19 +315,7 @@ watch(() => route.fullPath, () => {
                                   </option>
                                 </select>
                               </span>
-                              <input
-                                v-for="obj in filtering_params"
-                                type="hidden"
-                                :name="String(obj.key)"
-                                :value="obj.value"
-                                :key="obj.key + obj.value"
-                              />
-                              &nbsp;<input
-                                type="submit"
-                                class="campl-btn"
-                                value="Go!"
-                              />
-                            </form>
+                            </div>
                           </div>
                           <div
                             :class="'pages ' + paginate_results"
