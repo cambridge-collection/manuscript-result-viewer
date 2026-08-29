@@ -1,4 +1,3 @@
-import { createRouter, createMemoryHistory } from 'vue-router'
 import type { RouteRecordRaw } from 'vue-router';
 import { show_homepage } from '@/featureFlags'
 
@@ -24,9 +23,6 @@ const routes: Array<RouteRecordRaw> = [
     component: () => import('../pages/AdvancedSearchPage.vue'),
   },
 ]
-const router = createRouter({
-  history: createMemoryHistory(import.meta.env.BASE_URL),
-  routes
-})
 
-export {router, routes}
+// ViteSSG builds the router from these; it owns the history mode.
+export { routes }

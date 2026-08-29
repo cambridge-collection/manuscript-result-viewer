@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { ref, computed, onMounted, watch } from 'vue';
-import { useRouter, useRoute, stringifyQuery } from 'vue-router';
+import { useRouter, useRoute } from 'vue-router';
 import ResultItem from '@/components/ResultItem.vue';
 import FacetBlock from '@/components/FacetBlock.vue';
 import NoResults from '@/components/NoResults.vue';
@@ -83,19 +83,6 @@ const keyword_string = computed<string>(() => {
   return all_params.value.filter(item => item.key === 'keyword')
       .map(item => item.value)
       .join(' ')
-})
-
-const advanced_query_string = computed<string>(() => {
-  const result: Record<string, string[]> = {}
-    all_params.value.filter(item => implementation.advanced_params.includes(item.key)).forEach((item) => {
-      if (result[item.key]) {
-        result[item.key].push(item.value);
-      } else {
-        result[item.key] = [item.value];
-      }
-    });
-
-  return stringifyQuery(result)
 })
 
 function get_facet_header(str: string) {

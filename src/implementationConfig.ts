@@ -34,8 +34,6 @@ const advanced_param_labels: Record<string, string> = {
   'name_t': 'Name',
 }
 
-const advanced_params: string[] = Object.keys(advanced_param_labels)
-
 // `type` is the Solr field distinguishing manuscript/person/work documents;
 // ?type=person etc. scope a result set to one record type.
 const filter_param_labels: Record<string, string> = {
@@ -52,4 +50,4 @@ const param_labels: Record<string, string> = {
 
 const debug:boolean = false;
 
-export {api_url, desired_facets, facet_key, advanced_params, param_labels, debug}
+export {api_url, desired_facets, facet_key, param_labels, debug}
