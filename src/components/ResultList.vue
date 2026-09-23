@@ -25,7 +25,7 @@ const currentPage = ref<number>(get_current_page());
 const core = computed<'pages' | 'items'>(() => _get_first_value(route.query?.tc ?? null) === 'pages' ? 'pages' : 'items' )
 const sort = computed<'title' | 'score'>(() => _get_first_value(route.query?.sort ?? null) === 'title' ? 'title' : 'score' )
 
-const paginate_results = computed<boolean>(() => total.value >= items_per_page )
+const paginate_results = computed<boolean>(() => total.value > items_per_page )
 
 // The initial-letter facet only browses non-manuscript records, so hide it
 // unless at least one of works/people/places is enabled.
