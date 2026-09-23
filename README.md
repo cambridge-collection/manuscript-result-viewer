@@ -58,6 +58,12 @@ The deployment is currently manual.
 
 Should this directory contain additional assets, rebuilding should solve the problem.
 
+Every asset filename carries a content hash, so the names change whenever the
+corresponding source changes. Only the HTML files have stable names. Upload each
+release alongside the previous one rather than replacing its contents, since a
+visitor who already has a page open will still request the files named by the
+release they loaded.
+
 `npm run ssg` runs two checks before building, and stops on the first failure: `./scripts/check-api-url.mjs`, which refuses to build if `api_url` points at localhost or is not `https://`, and then `npm run type-check`. Both must pass before any HTML is generated.
 
 Use `npm run build` if you want the SPA shell alone rather than the prerendered pages.
