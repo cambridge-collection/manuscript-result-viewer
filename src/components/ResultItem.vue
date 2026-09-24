@@ -21,6 +21,16 @@ const show_snippets = ref(false)
         <a :href="'/catalog/' + (item.root_filename_s ?? item.id)">{{ item.title }}</a>
       </h2>
       <div class="table">
+        <template v-if="item.type === 'work'">
+          <div class="row" v-if="item.author_sm?.length">
+            <div class="label">Author{{ item.author_sm.length > 1 ? 's' : '' }}:</div>
+            <div class="content">{{ item.author_sm.join('; ') }}</div>
+          </div>
+          <div class="row" v-if="item.lang_sm?.length">
+            <div class="label">Language{{ item.lang_sm.length > 1 ? 's' : '' }}:</div>
+            <div class="content">{{ item.lang_sm.join('; ') }}</div>
+          </div>
+        </template>
         <div class="row" v-if="item.ms_oldshelfmarks_smni">
           <div class="label">Former Shelfmark:</div>
           <div class="content">
@@ -105,14 +115,14 @@ const show_snippets = ref(false)
 .table > .row > .content,
 .table > .row > .label {
   display: table-cell;
-  padding-top: 0.5rem;
+  padding-top: 0;
 }
 .table > .row > .label {
 font-weight: 700;
   width: fit-content;
   white-space: nowrap;
   text-align:right;
-  padding:0.5rem 0.75rem 0.25rem 0 ;
+  padding:0 0.75rem 0.25rem 0 ;
 }
 
 .table > .row > .content {
@@ -166,7 +176,7 @@ font-weight: 700;
 
 .docHit .table {
   font-size: 0.9rem;
-  padding: 1rem 2rem 0 2rem;
+  padding: 0rem 2rem 0 2rem;
   width: 100%;
 }
 
