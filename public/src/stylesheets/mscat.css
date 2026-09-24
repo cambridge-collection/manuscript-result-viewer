@@ -246,6 +246,10 @@ with !important. Otherwise, the output will be unpredictable
           margin-top: 1rem; margin-bottom: 2rem;
       }
 
+      .campl-row.campl-local-footer {
+          padding-bottom: 0;
+      }
+
       .campl-row.campl-local-footer .campl-column12 .campl-content-container {
           color: white;
           text-align:right

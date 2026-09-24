@@ -38,7 +38,9 @@
 
 
 .individual-item h1 {
-    /* font-size: 28px; */
+    font-size: 1.875rem;
+    font-weight: 300;
+    line-height: 1.25;
 }
 .individual-item h2 {
     font-size: 24px;
@@ -58,9 +60,6 @@
 .individual-item .layoutDesc {
     margin: 10px 0;
 }
-.individual-item .tei-label {
-    height: 18px;
-}
 .individual-item .nestedmsItem {
     margin-left: 1rem;
     padding-bottom: 1rem;
@@ -68,7 +67,7 @@
     margin-bottom: 1rem;
 }
 .individual-item .msItem,
-.individual-item .msPart {
+.individual-item .mss-part {
     border-bottom: 1px solid #eaeaea;
     margin-bottom: 15px;
     padding-bottom: 15px;
@@ -134,7 +133,8 @@
 .individual-item h4 {font-size:1.15rem;margin-bottom: 0.75rem;}
 .individual-item {line-height:1.5}
 .individual-item p {margin: 0 0 10px 0;}
-.individual-item span.seg {display:block; margin-top: 1rem;}
+.individual-item span.seg {display:block;}
+.individual-item .seg + .seg {margin-top: 0.5rem;}
 .individual-item li, .individual-item ul>span.biblStruct {display:list-item;line-height: 1.5; margin-bottom:0.5rem;}
 .individual-item sup, .individual-item .super {font-size: 0.8rem; position:initial; vertical-align:super; line-height:inherit; }
 .individual-item .note {display:block;}
@@ -145,13 +145,209 @@
 .individual-item .overline {text-decoration:overline}
 .individual-item .strikethrough {text-decoration:line-through}
 
-.layoutDesc p + p {
+.individual-item .layoutDesc p + p {
     margin-top: 1.5rem;
 }
 
 .individual-item p:last-child {
-    margin-bottom: 0.625rem;
+    margin-bottom: 0;
 }
 
-.layoutDesc span.note, .layoutDesc span.seg {display:block;margin-top:0; margin-bottom:0}
+.individual-item .layoutDesc span.note {display:block;margin-top:0; margin-bottom:0}
 
+/* Short msContents summaries: a lead paragraph, not a heading */
+.individual-item .mss-summary {
+    font-size: 1.0625rem;
+    line-height: 1.4;
+    margin-bottom: 1rem;
+}
+
+
+/* ---------------------------------------------------------------------------
+   Manuscript heading hierarchy.
+
+   Headings carry an mss-* role class from msdesc2html.xsl; the h2/h3/h4 tag
+   only expresses outline depth, so size is keyed off role plus container
+   (.mss-part, .mss-part .mss-part, .additional) and never off the tag. The
+   .mss-part hook sits on both msPart and msFrag wrappers, so nesting either
+   steps the headings down identically. The bare h2/h3/h4 rules above remain
+   the fallback for the unclassed ancillary headings (Abbreviations, Digital
+   Images, Funding of Cataloguing, Key to Abbreviations).
+   --------------------------------------------------------------------------- */
+
+.individual-item .mss-title {
+    font-size: 1.5rem;
+    font-weight: 400;
+    line-height: 1.25;
+    color: #003e74;
+    margin-top: 0.25rem;
+    margin-bottom: 1rem;
+}
+.individual-item .mss-section {
+    font-size: 1.375rem;
+    font-weight: 700;
+    line-height: 1.25;
+    margin-top: 2.25rem;
+    margin-bottom: 0.5rem;
+}
+.individual-item .mss-part-heading {
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.25;
+    margin-top: 2.5rem;
+    margin-bottom: 0.75rem;
+}
+.individual-item .mss-subsection {
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.25;
+    margin-top: 1.5rem;
+    margin-bottom: 0.35rem;
+}
+
+/* The record's first section heading opens the page, so it needs no space above */
+.individual-item .msDesc > .mss-section:not(.mss-section ~ .mss-section) {
+    margin-top: 0;
+}
+
+.individual-item .mss-part .mss-title {
+    font-size: 1.1875rem;
+    margin-top: 0.25rem;
+    margin-bottom: 0.75rem;
+}
+.individual-item .mss-part .mss-section {
+    font-size: 1.1875rem;
+    margin-top: 1.75rem;
+    margin-bottom: 0.4rem;
+}
+.individual-item .mss-part .mss-subsection {
+    font-size: 1.0625rem;
+    margin-top: 1.25rem;
+    margin-bottom: 0.35rem;
+}
+
+.individual-item .additional .mss-section {
+    font-size: 1.1875rem;
+    margin-top: 1.5rem;
+    margin-bottom: 0.4rem;
+}
+.individual-item .additional .mss-subsection {
+    font-size: 1.0625rem;
+    margin-top: 1rem;
+    margin-bottom: 0.3rem;
+}
+
+/* A part's own appendix: must step below the part-level 19px above it */
+.individual-item .mss-part .additional .mss-section {
+    font-size: 1.0625rem;
+    margin-top: 1rem;
+    margin-bottom: 0.35rem;
+}
+.individual-item .mss-part .additional .mss-subsection {
+    font-size: 1rem;
+    margin-top: 1rem;
+    margin-bottom: 0.3rem;
+}
+
+.individual-item .mss-part .mss-part .mss-part-heading {
+    font-size: 1.1875rem;
+    margin-top: 1.75rem;
+    margin-bottom: 0.5rem;
+}
+.individual-item .mss-part .mss-part .mss-section {
+    font-size: 1.0625rem;
+    margin-top: 1.25rem;
+    margin-bottom: 0.35rem;
+}
+.individual-item .mss-part .mss-part .mss-subsection {
+    font-size: 1rem;
+    margin-top: 1rem;
+    margin-bottom: 0.3rem;
+}
+
+@media (max-width: 767px) {
+    .individual-item h1 {
+        font-size: 1.625rem;
+    }
+    .individual-item .mss-title {
+        font-size: 1.375rem;
+    }
+    .individual-item .mss-section {
+        font-size: 1.25rem;
+    }
+    .individual-item .mss-part-heading {
+        font-size: 1.1875rem;
+    }
+    .individual-item .mss-subsection {
+        font-size: 1.0625rem;
+    }
+    .individual-item .mss-part .mss-title,
+    .individual-item .mss-part .mss-section,
+    .individual-item .mss-part .mss-part .mss-part-heading {
+        font-size: 1.125rem;
+    }
+    .individual-item .mss-part .mss-subsection,
+    .individual-item .additional .mss-subsection {
+        font-size: 1rem;
+    }
+    .individual-item .additional .mss-section {
+        font-size: 1.125rem;
+    }
+    .individual-item .mss-part .additional .mss-section {
+        font-size: 1rem;
+    }
+}
+
+/* ---------------------------------------------------------------------------
+   Authority record field rows (person/org/work/place pages).
+
+   #document.document occurs on authority pages only, so it is a safe scope for
+   these rules.
+   --------------------------------------------------------------------------- */
+
+.individual-item #document.document dl.dl-horizontal {
+    display: grid;
+    grid-template-columns: 12em 1fr;
+    gap: 0.9em 1.5em;
+    align-items: baseline;
+}
+.individual-item #document.document dl.dl-horizontal dt {
+    font-weight: bold;
+    text-align: right;
+    color: #555;
+}
+.individual-item #document.document dl.dl-horizontal dd {
+    margin: 0;
+    min-width: 0;
+    overflow-wrap: break-word;
+}
+.individual-item #document.document dd ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.individual-item #document.document dd li {
+    margin: 0 0 0.25em 0;
+}
+.individual-item #document.document dd li:last-child {
+    margin-bottom: 0;
+}
+.individual-item #document.document .coveragewarning {
+    margin-top: 2em;
+    font-size: 0.85em;
+    color: #777;
+}
+
+@media (max-width: 30em) {
+    .individual-item #document.document dl.dl-horizontal {
+        grid-template-columns: 1fr;
+        gap: 0 0;
+    }
+    .individual-item #document.document dl.dl-horizontal dt {
+        text-align: left;
+        margin-top: 0.9em;
+    }
+    .individual-item #document.document dl.dl-horizontal dt:first-child {
+        margin-top: 0;
+    }
+}
