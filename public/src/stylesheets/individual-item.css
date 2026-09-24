@@ -135,6 +135,7 @@
 .individual-item p {margin: 0 0 10px 0;}
 .individual-item span.seg {display:block;}
 .individual-item .seg + .seg {margin-top: 0.5rem;}
+.individual-item .extent .seg .seg {display:inline;}
 .individual-item li, .individual-item ul>span.biblStruct {display:list-item;line-height: 1.5; margin-bottom:0.5rem;}
 .individual-item sup, .individual-item .super {font-size: 0.8rem; position:initial; vertical-align:super; line-height:inherit; }
 .individual-item .note {display:block;}
