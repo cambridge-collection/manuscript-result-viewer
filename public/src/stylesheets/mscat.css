@@ -247,12 +247,46 @@ with !important. Otherwise, the output will be unpredictable
       }
 
       .campl-row.campl-local-footer {
-          padding-bottom: 0;
+          background: inherit;
+          padding: 0;
       }
 
-      .campl-row.campl-local-footer .campl-column12 .campl-content-container {
+      #digital-initiatives-footer {
+          background: #343434;
+          padding-top: 20px;
+      }
+
+      #digital-initiatives-footer p {
           color: white;
-          text-align:right
+      }
+
+      #digital-initiatives-footer a {
+          color: #68ace5;
+      }
+
+      #digital-initiatives-footer a:hover,
+      #digital-initiatives-footer a:focus {
+          text-decoration: underline;
+      }
+
+      #digital-initiatives-footer .campl-local-footer-address {
+          text-align: right;
+      }
+
+      @media (max-width: 767px) {
+          #digital-initiatives-footer .campl-column6 {
+              float: none;
+              width: 100%;
+          }
+
+          #digital-initiatives-footer .campl-content-container {
+              padding-top: 0;
+              padding-bottom: 0;
+          }
+
+          #digital-initiatives-footer .campl-local-footer-address {
+              text-align: left;
+          }
       }
 
       #page-content {
