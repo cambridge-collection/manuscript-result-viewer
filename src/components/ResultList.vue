@@ -198,28 +198,6 @@ watch(() => route.fullPath, () => {
   <div class="campl-row campl-content campl-recessed-content">
     <div class="campl-wrap clearfix">
       <div
-        :class="
-          [
-            'campl-column3 campl-secondary-content',
-            (total > 0).toString(),
-          ].join(' ')
-        "
-        id="page-secondary"
-      >
-        <div class="region-sidebar">
-          <div class="cudl-results sidebar-results-list">
-            <facet-block
-              v-for="facet in visible_facets"
-              :desired_facet="facet"
-              :facets="facets"
-              :facet_key="implementation.facet_key"
-              :params="all_params"
-              :key="filtering_params_string+'::'+facet"
-            />
-          </div>
-        </div>
-      </div>
-      <div
         class="campl-column9 campl-main-content"
         id="page-content"
         style="min-height: 100vh"
@@ -350,6 +328,28 @@ watch(() => route.fullPath, () => {
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+      </div>
+      <div
+        :class="
+          [
+            'campl-column3 campl-secondary-content',
+            (total > 0).toString(),
+          ].join(' ')
+        "
+        id="page-secondary"
+      >
+        <div class="region-sidebar">
+          <div class="cudl-results sidebar-results-list">
+            <facet-block
+              v-for="facet in visible_facets"
+              :desired_facet="facet"
+              :facets="facets"
+              :facet_key="implementation.facet_key"
+              :params="all_params"
+              :key="filtering_params_string+'::'+facet"
+            />
           </div>
         </div>
       </div>
@@ -530,6 +530,17 @@ div.option {
   position: relative !important;
 }
 
+/* Facets come last in the markup so phones show results first */
+@media (min-width: 768px) {
+  .campl-recessed-content > .campl-wrap {
+    display: flex;
+    align-items: flex-start;
+  }
+  #page-secondary {
+    order: -1;
+  }
+}
+
 #page-content .modify_advanced a,
 #page-content .modify_advanced a:visited {
   color: #fff;
@@ -641,6 +652,10 @@ div.pages.false .pagination-container li:has(a.number-buttons) {
 }
 
 @media (max-width: 767px) {
+  #page-content {
+    min-height: auto !important;
+  }
+
   li:has(a.paginate-buttons.number-buttons) {
     display: none;
   }
