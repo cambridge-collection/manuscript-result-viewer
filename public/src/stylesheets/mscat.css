@@ -293,7 +293,7 @@ with !important. Otherwise, the output will be unpredictable
           line-height: 1.5
       }
 
-      /* Project Light's mobile header relies on its menu JS (not loaded) for height; without it the absolutely positioned logo overlaps the page title */
+      /* Without the menu JS the header has no height, so an absolutely positioned logo overlaps the title */
       @media (max-width: 767px) {
           .campl-open-menu {
               display: none;
