@@ -67,11 +67,17 @@ function onSubmit(): void {
 
 .global_search {display:flex; gap: 0.5rem;align-items: baseline;}
 
-.form-text{flex:max-content}
+.form-text{flex:1 1 auto}
 
 .advanced-search {
   display: inline-block;
   padding-left: 1.5rem;}
 .global_search input {margin-bottom:0}
 .global_search .form-text {height: 2rem;}
+
+@media (max-width: 767px) {
+  .global_search {flex-wrap: wrap;}
+  .global_search .form-text {flex-basis: 100%; height: auto;}
+  .advanced-search {padding-left: 0.5rem;}
+}
 </style>
