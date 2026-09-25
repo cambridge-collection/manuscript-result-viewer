@@ -128,6 +128,7 @@ font-weight: 700;
 .table > .row > .content {
   width: 100%;
   line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 
 .search-results-page .search-result-item .snippets {
@@ -178,8 +179,29 @@ font-weight: 700;
   font-size: 0.9rem;
   padding: 0rem 2rem 0 2rem;
   width: 100%;
+  box-sizing: border-box;
 }
 
 .docHit label {font-weight:800}
+
+@media (max-width: 767px) {
+  .docHit .table {
+    display: block;
+    padding: 0;
+  }
+  .table > .row,
+  .table > .row > .label,
+  .table > .row > .content {
+    display: block;
+  }
+  .table > .row > .label {
+    text-align: left;
+    padding: 0;
+  }
+  .table > .row > .content {
+    width: auto;
+    padding-bottom: 0.5rem;
+  }
+}
 
 </style>
