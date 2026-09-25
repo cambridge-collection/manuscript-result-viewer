@@ -55,11 +55,17 @@ function nav_class(type: string | null): string {
   <search-bar />
   <slot/>
   <div class="campl-row campl-local-footer">
-    <div class="campl-wrap clearfix">
-      <div class="campl-column12">
-        <div class="campl-content-container">
-          <p>Digital Initiatives <br/>Cambridge University Library, West Road, Cambridge CB3 9DR, UK</p>
-          <p>Built using the <a href="https://cambridge-collection.github.io/">Cambridge Digital Collections Platform</a></p>
+    <div id="digital-initiatives-footer">
+      <div class="campl-wrap clearfix">
+        <div class="campl-column6">
+          <div class="campl-content-container">
+            <p>Built using the <a href="https://cambridge-collection.github.io/">Cambridge Digital Collections Platform</a></p>
+          </div>
+        </div>
+        <div class="campl-column6">
+          <div class="campl-content-container campl-local-footer-address">
+            <p>Digital Initiatives <br/>Cambridge University Library, <br/>West Road, Cambridge CB3 9DR, UK</p>
+          </div>
         </div>
       </div>
     </div>
