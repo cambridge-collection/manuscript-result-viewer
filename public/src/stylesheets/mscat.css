@@ -306,3 +306,80 @@ with !important. Otherwise, the output will be unpredictable
               text-align: center;
           }
       }
+
+      .nav-toggle,
+      .nav-toggle-btn {
+          display: none;
+      }
+
+      @media (max-width: 767px) {
+          /* Visually hidden rather than display:none so it stays keyboard-focusable */
+          .nav-toggle {
+              display: block;
+              position: absolute;
+              width: 1px;
+              height: 1px;
+              opacity: 0;
+          }
+
+          .nav-toggle-btn {
+              display: flex;
+              align-items: center;
+              gap: 0.75rem;
+              margin: 0;
+              padding: 15px 20px;
+              color: #fff;
+              font-size: 18px;
+              line-height: 24px;
+              cursor: pointer;
+          }
+
+          .nav-toggle:focus-visible + .nav-toggle-btn {
+              outline: 2px solid #fff;
+              outline-offset: -4px;
+          }
+
+          .nav-toggle-icon,
+          .nav-toggle-icon::before,
+          .nav-toggle-icon::after {
+              display: block;
+              width: 22px;
+              height: 2px;
+              background: #fff;
+          }
+
+          .nav-toggle-icon {
+              position: relative;
+          }
+
+          .nav-toggle-icon::before,
+          .nav-toggle-icon::after {
+              content: "";
+              position: absolute;
+              left: 0;
+          }
+
+          .nav-toggle-icon::before {
+              top: -7px;
+          }
+
+          .nav-toggle-icon::after {
+              top: 7px;
+          }
+
+          .nav-toggle ~ .campl-local-navigation-container {
+              display: none;
+          }
+
+          .nav-toggle:checked ~ .campl-local-navigation-container {
+              display: block;
+          }
+
+          .campl-local-navigation li {
+              display: block;
+          }
+
+          .campl-local-navigation a {
+              border-right: 0;
+          }
+      }

@@ -36,7 +36,9 @@ function nav_class(type: string | null): string {
     </div>
   </div>
   <div class="campl-row campl-page-header">
-    <div class="campl-wrap clearfix campl-local-navigation" id="local-nav"><p class="campl-closed campl-menu-btn" id="menu-btn"><a href="#"><span>Menu</span> <span class="campl-menu-btn-arrow"></span></a></p>
+    <div class="campl-wrap clearfix campl-local-navigation" id="local-nav">
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" :key="route.fullPath">
+      <label for="nav-toggle" class="nav-toggle-btn"><span class="nav-toggle-icon"></span>Menu</label>
       <div class="campl-local-navigation-container">
         <ul class="campl-unstyled-list campl-current">
           <li class="campl-top">
