@@ -383,3 +383,20 @@ with !important. Otherwise, the output will be unpredictable
               border-right: 0;
           }
       }
+
+      .mscat-tagline {
+          margin: 5px 0 0;
+          color: #fff;
+          font-size: 16px;
+          line-height: 1.3;
+      }
+
+      /* Font scales with viewport so the ~95-character line fits the column at 768px */
+      @media (min-width: 768px) {
+          .mscat-tagline {
+              font-size: clamp(14px, 1.85vw, 20px);
+              white-space: nowrap;
+              overflow: hidden;
+              text-overflow: ellipsis;
+          }
+      }
