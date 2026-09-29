@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "VITE_SUPPRESS_COLLECTION_PANELS=true vite",
+    "dev": "vite",
     "pressg": "node scripts/check-api-url.mjs && npm run type-check",
     "ssg": "npx vite-ssg build",
     "build": "run-p type-check \"build-only {@}\" --",

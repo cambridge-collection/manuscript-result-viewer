@@ -3,6 +3,7 @@ import { ref, onMounted } from 'vue'
 import { CSpinner } from '@coreui/vue'
 import { _tracer_bullet } from '@/lib/utils'
 import * as implementation from '@/implementationConfig'
+import { suppress_collection_panels } from '@/featureFlags'
 
 type FacetEntry = { val: string; count: number }
 
@@ -10,8 +11,6 @@ const repositories = ref<FacetEntry[]>([])
 const collections = ref<FacetEntry[]>([])
 const is_loading = ref<boolean>(true)
 const is_error = ref<{ bool: boolean; message: string }>({ bool: false, message: '' })
-
-const suppress_collection_panels = import.meta.env.VITE_SUPPRESS_COLLECTION_PANELS === 'true'
 
 // Solr facets arrive as a flat alternating [value, count, value, count, ...] array
 function parse_facet(facet_fields: Record<string, (string | number)[]>, key: string): FacetEntry[] {
