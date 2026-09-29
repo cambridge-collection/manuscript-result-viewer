@@ -8,6 +8,7 @@ export const show_homepage = enabled(import.meta.env.VITE_SHOW_HOMEPAGE)
 export const show_works = enabled(import.meta.env.VITE_SHOW_WORKS)
 export const show_people = enabled(import.meta.env.VITE_SHOW_PEOPLE)
 export const show_places = enabled(import.meta.env.VITE_SHOW_PLACES)
+export const suppress_collection_panels = enabled(import.meta.env.VITE_SUPPRESS_COLLECTION_PANELS)
 
 const OPTIONAL_TYPES: Record<string, boolean> = {
   work: show_works,

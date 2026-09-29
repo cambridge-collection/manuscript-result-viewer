@@ -9,7 +9,7 @@ import { CSpinner } from '@coreui/vue';
 import 'material-icons/iconfont/filled.css';
 import { cancel_link, _get_first_value, _query_param_sort, _tracer_bullet } from '@/lib/utils';
 import * as implementation from '@/implementationConfig'
-import { show_works, show_people, show_places } from '@/featureFlags'
+import { show_works, show_people, show_places, suppress_collection_panels } from '@/featureFlags'
 
 const router = useRouter();
 const route = useRoute();
@@ -32,7 +32,8 @@ const paginate_results = computed<boolean>(() => total.value > items_per_page )
 const visible_facets = computed<string[]>(() => {
   const show_initial = show_works || show_people || show_places
   return implementation.desired_facets.filter(
-    facet => show_initial || facet !== 'facet-title-initial'
+    facet => (show_initial || facet !== 'facet-title-initial')
+      && !(suppress_collection_panels && facet === 'ms_collection_s')
   )
 })
 

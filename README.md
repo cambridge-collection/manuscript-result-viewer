@@ -24,7 +24,7 @@ A number of features are toggled at build time by environment variables. Each is
 | `VITE_SHOW_WORKS` | Adds the Works navigation item and permits `?type=work`. |
 | `VITE_SHOW_PEOPLE` | Adds the People navigation item and permits `?type=person`. |
 | `VITE_SHOW_PLACES` | Adds the Places navigation item and permits `?type=place`. |
-| `VITE_SUPPRESS_COLLECTION_PANELS` | Hides the Collections panel on the Home page. |
+| `VITE_SUPPRESS_COLLECTION_PANELS` | Hides the Collections panel on the Home page and the Collection facet in the search sidebar. |
 
 Record types that are switched off are unreachable: a router guard rewrites `?type=` to `manuscript` if someone edits the URL directly.
 
@@ -42,8 +42,6 @@ To run the component locally:
 2. Run `npm run dev`
 3. Go to <http://localhost:5173/search>. This will return the first page of all items.
 4. Enter something into the search field and click search.
-
-**Note:** `npm run dev` sets `VITE_SUPPRESS_COLLECTION_PANELS=true`, so the Collections panel is hidden in local development regardless of the `.env` files.
 
 ## Building for Deployment
 
