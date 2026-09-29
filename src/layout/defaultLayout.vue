@@ -30,7 +30,7 @@ function nav_class(type: string | null): string {
     <div class="campl-wrap clearfix">
       <div class="campl-column12">
         <div class="campl-content-container">
-          <h1 class="campl-page-title">Medieval Manuscripts Catalogue</h1>
+          <h1 class="campl-page-title">Medieval Manuscripts in Cambridge Libraries</h1>
           <p class="mscat-tagline">A catalogue of Western manuscripts and papyri at Cambridge University Library, the Fitzwilliam Museum and selected Cambridge colleges</p>
         </div>
       </div>
