@@ -18,7 +18,7 @@ const show_snippets = ref(false)
     <div>
       <h2 class="item-title">
         <!-- person/work docs have no root_filename_s; they link by authority id -->
-        <a :href="'/catalog/' + (item.root_filename_s ?? item.id)">{{ item.title }}</a>
+        <a :href="'/catalogue/' + (item.root_filename_s ?? item.id)">{{ item.title }}</a>
       </h2>
       <div class="table">
         <template v-if="item.type === 'work'">

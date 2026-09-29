@@ -52,7 +52,7 @@ The deployment is currently manual.
 3. The outputs are written to `./dist`.
 4. Upload the outputs into the `./www` directory of the environment's release bucket.
 
-**Note:** Be sure not to erase `./catalog/` in the bucket. It contains the TEI html outputs of the data build process.
+**Note:** Be sure not to erase `./catalogue/` in the bucket. It contains the TEI html outputs of the data build process.
 
 Should this directory contain additional assets, rebuilding should solve the problem.
 
