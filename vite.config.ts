@@ -9,7 +9,6 @@ import path from 'path'
 const ssgOptions: ViteSSGOptions = {
   script: 'async',
   dirStyle: 'flat',
-  includeAllRoutes: true,
   onFinished: async () => {
     const dir = path.resolve(process.cwd(), 'dist/.vite')
     await fs.rm(dir, { recursive: true, force: true })
@@ -29,7 +28,7 @@ export default defineConfig({
       '@': fileURLToPath(new URL('./src', import.meta.url))
     }
   },
-  base: './',
+  base: '/',
   build: {
     rollupOptions: {
       input: {
