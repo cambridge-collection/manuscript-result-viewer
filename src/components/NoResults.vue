@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, watch } from 'vue'
 import { useRouter, type LocationQueryRaw } from 'vue-router'
 
 const props = defineProps({
@@ -8,6 +8,13 @@ const props = defineProps({
 
 const router = useRouter()
 const term = ref<string>(props.keyword)
+
+watch(
+  () => props.keyword,
+  value => {
+    term.value = value
+  },
+)
 
 function onSubmit(): void {
   const query: LocationQueryRaw = { page: 1 }
