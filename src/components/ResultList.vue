@@ -68,10 +68,6 @@ const all_params = computed<Array<{ key: string; value: string }>>(() => {
 
 const filtering_params = computed<Array<{ key: string; value: string }>>(() => all_params.value.filter(item => !['sort'].includes(item.key)))
 
-const filtering_params_string = computed<string>(() => {
-  return JSON.stringify(filtering_params.value)
-})
-
 const all_params_uri = computed<string>(() => {
   const params = new URLSearchParams()
   all_params.value.forEach((item: { key: string; value: string }) => {
@@ -349,7 +345,7 @@ watch(() => route.fullPath, () => {
               :facets="facets"
               :facet_key="implementation.facet_key"
               :params="all_params"
-              :key="filtering_params_string+'::'+facet"
+              :key="facet"
             />
           </div>
         </div>
