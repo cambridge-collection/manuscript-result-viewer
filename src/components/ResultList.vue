@@ -22,7 +22,6 @@ const items_per_page = 20
 const total = ref<number>(0);
 const currentPage = ref<number>(get_current_page());
 
-const core = computed<'pages' | 'items'>(() => _get_first_value(route.query?.tc ?? null) === 'pages' ? 'pages' : 'items' )
 const sort = computed<'title' | 'score'>(() => _get_first_value(route.query?.sort ?? null) === 'title' ? 'title' : 'score' )
 
 const paginate_results = computed<boolean>(() => total.value > items_per_page )
@@ -127,7 +126,7 @@ async function fetchData(start: number) {
   }
 
   const control_suffix = control_params.length ? '&' + control_params.join('&') : ''
-  const url = implementation.api_url + '/' + core.value + '?' + all_params_uri.value + control_suffix
+  const url = implementation.api_url + '/items?' + all_params_uri.value + control_suffix
   _tracer_bullet("Trying " + url)
 
   try {
